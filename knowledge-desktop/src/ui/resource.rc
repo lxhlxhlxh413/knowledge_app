@@ -1,0 +1,77 @@
+/**
+ * @file resource.rc
+ * @brief Win32 资源脚本：图标 + 对话框模板 + 版本信息
+ */
+#include <windows.h>
+#include "resource.h"
+
+// ─── 图标（M2: 使用系统默认图标，后续替换为自定义）───
+// IDI_APP_ICON     ICON   "resources/app.ico"
+// IDI_APP_ICON_SMALL ICON "resources/app.ico"
+
+// ─── 新建知识库对话框 ──────────────────────
+IDD_CREATE_KB DIALOGEX 0, 0, 320, 180
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "新建知识库"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "名称:",          IDC_STATIC, 12, 14, 30, 12
+    EDITTEXT        IDC_KB_NAME,      48, 12, 260, 14, ES_AUTOHSCROLL
+    LTEXT           "存储路径:",      IDC_STATIC, 12, 38, 50, 12
+    EDITTEXT        IDC_KB_PATH,      48, 36, 210, 14, ES_READONLY | ES_AUTOHSCROLL
+    PUSHBUTTON      "浏览...",        IDC_KB_BROWSE, 264, 36, 44, 14
+    LTEXT           "描述(可选):",    IDC_STATIC, 12, 62, 60, 12
+    EDITTEXT        IDC_KB_DESC,      48, 60, 260, 28, ES_MULTILINE | ES_AUTOVSCROLL
+    LTEXT           "图标:",          IDC_STATIC, 12, 96, 24, 12
+    COMBOBOX        IDC_KB_ICON,      48, 94, 80, 100, CBS_DROPDOWNLIST | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",           IDC_KB_OK,     198, 150, 50, 16
+    PUSHBUTTON      "取消",           IDC_KB_CANCEL, 258, 150, 50, 16
+END
+
+// ─── 搜索面板对话框（Ctrl+K）────────────────
+IDD_SEARCH_PALETTE DIALOGEX 0, 0, 480, 280
+STYLE WS_POPUP | WS_BORDER | WS_CLIPCHILDREN
+EXSTYLE WS_EX_TOPMOST | WS_EX_TOOLWINDOW
+FONT 9, "Segoe UI"
+BEGIN
+    EDITTEXT        IDC_SP_INPUT,  12, 10, 456, 26, ES_AUTOHSCROLL
+    CONTROL         "", IDC_SP_RESULTS, WC_LISTVIEW, LVS_REPORT | LVS_SINGLESEL | WS_BORDER,
+                    12, 42, 456, 226
+END
+
+// ─── 关于对话框 ────────────────────────────
+IDD_ABOUT DIALOGEX 0, 0, 260, 140
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于"
+FONT 9, "Microsoft YaHei UI"
+BEGIN
+    ICON            IDI_APPLICATION, IDC_STATIC, 16, 16, 32, 32
+    LTEXT           "Knowledge Desktop v0.2\n\n本地知识库桌面客户端\nC++ / Win32 / SQLite",
+                    IDC_STATIC, 60, 18, 184, 48
+    DEFPUSHBUTTON   "确定", IDOK, 104, 108, 56, 16
+END
+
+// ─── 版本信息 ──────────────────────────────
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0,2,0,0
+PRODUCTVERSION  0,2,0,0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"  // 中文简体
+        BEGIN
+            VALUE "CompanyName",      "Knowledge Desktop"
+            VALUE "FileDescription",  "本地知识库桌面客户端"
+            VALUE "FileVersion",      "0.2.0.0"
+            VALUE "InternalName",     "KnowledgeDesktop"
+            VALUE "LegalCopyright",   "Copyright 2026"
+            VALUE "OriginalFilename", "KnowledgeDesktop.exe"
+            VALUE "ProductName",      "Knowledge Desktop"
+            VALUE "ProductVersion",   "0.2.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 0x04b0
+    END
+END

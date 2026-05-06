@@ -1,0 +1,44 @@
+# Build outputs
+*.obj
+*.exe
+*.o
+*.lib
+*.dll
+*.a
+*.so
+*.dylib
+
+# Build logs at project root
+/build*.txt
+/sql_err.txt
+
+# Build logs in knowledge-desktop
+/knowledge-desktop/build_err.txt
+/knowledge-desktop/build_output.txt
+/knowledge-desktop/build_output2.txt
+/knowledge-desktop/build_output3.txt
+/knowledge-desktop/push_err.txt
+/knowledge-desktop/push_out.txt
+/knowledge-desktop/push_out2.txt
+/knowledge-desktop/push_out3.txt
+/knowledge-desktop/sqlite3.obj
+/knowledge-desktop/.commit_msg.txt
+
+# CMake build directory
+knowledge-desktop/build/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# WorkBuddy
+.workbuddy/

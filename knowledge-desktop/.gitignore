@@ -1,0 +1,61 @@
+# ─── Build output ───
+build/
+build2.bat
+
+# ─── Object files ───
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# ─── Executable ───
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ─── IDE / Editor ───
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docx
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── C++ generated files ───
+*.d
+*.tlog
+*.idb
+*.lastbuildstate
+
+# ─── Logs & Temp ───
+*.log
+build_err.txt
+build_output.txt
+build_main_err.txt
+sql_err.txt
+build2_out.txt
+
+# ─── Node.js / workspace noise ───
+node_modules/
+package-lock.json
+test-*.js
+fix*.js
+gen-*.js
+generate-*.js
+*.ps1
+*.docx
+
+# ─── WorkBuddy artifacts ───
+.workbuddy/
+
+# ─── OS files ───
+.DS_Store
+Thumbs.db

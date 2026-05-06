@@ -1,0 +1,1 @@
+{"name": "knowledge-desktop", "version": "0.1.0", "description": "Local knowledge base desktop client - C++ engine + WebView rendering", "license": "MIT", "dependencies": {"sqlite3": "^3.45.0", "nlohmann-json": "^3.11.0", "spdlog": "^1.14.0"}, "builtin-baseline": "2024-02-01"}
