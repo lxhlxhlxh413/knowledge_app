@@ -1,0 +1,25 @@
+# Vendored (header-only / amalgamation) libraries
+
+if(NOT TARGET nlohmann_json::nlohmann_json)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../nlohmann/json.hpp)
+        add_library(nlohmann_json_vendored INTERFACE)
+        target_include_directories(nlohmann_json_vendored INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/../nlohmann)
+        add_library(nlohmann_json::nlohmann_json ALIAS nlohmann_json_vendored)
+    endif()
+endif()
+
+if(NOT TARGET spdlog::spdlog)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../spdlog)
+        add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../spdlog spdlog_build EXCLUDE_FROM_ALL)
+    endif()
+endif()
+
+if(NOT TARGET SQLite::SQLite3)
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../sqlite3/sqlite3.c)
+        add_library(sqlite3_vendored STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../sqlite3/sqlite3.c)
+        target_include_directories(sqlite3_vendored PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../sqlite3)
+        target_compile_definitions(sqlite3_vendored PUBLIC SQLITE_ENABLE_FTS5 SQLITE_THREADSAFE=1 SQLITE_MAX_EXPR_DEPTH=1000)
+        set_property(TARGET sqlite3_vendored PROPERTY C_STANDARD 99)
+        add_library(SQLite::SQLite3 ALIAS sqlite3_vendored)
+    endif()
+endif()
